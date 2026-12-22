@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>GYMTRACK — Entrenamiento</title>
+  <style>
+    :root{--bg:#101114;--panel:#181a20;--panel2:#20232b;--line:#2b2e38;--muted:#9298a7;--text:#f3f4f7;--accent:#b7f36b;--accent2:#d2ff9c;--danger:#ff7777;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#28321e 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:26px 24px 70px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.14em}.brandmark{width:36px;height:36px;border-radius:11px;background:var(--accent);display:grid;place-items:center;color:#151811;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;font-weight:700;margin-top:1px}
+    .top-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:8px 12px;font-size:12px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px}
+    .welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.welcome h1{font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.045em;margin:8px 0}.welcome p{color:var(--muted);margin:0}.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:#171b12;font-weight:800}.btn:hover{background:var(--accent2)}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#3a2024;color:#ffaaaa}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}.stat{background:linear-gradient(145deg,#1d2027,#17191f);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.stat label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:29px;letter-spacing:-.04em;margin-top:6px}.stat span{font-size:11px;color:var(--muted)}
+    .tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow:auto}.tab{white-space:nowrap;background:none;border:0;color:var(--muted);padding:12px 15px;border-bottom:2px solid transparent;font-weight:700}.tab.active{color:var(--accent);border-color:var(--accent)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.routine-card{position:relative;overflow:hidden}.routine-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#b7f36b0b;right:-30px;top:-35px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{display:inline-flex;border:1px solid #46533a;color:var(--accent);padding:4px 8px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.routine-card h3{font-size:22px;margin:15px 0 5px}.routine-card p{color:var(--muted);font-size:13px;margin:0 0 17px}.routine-meta{display:flex;gap:15px;color:var(--muted);font-size:12px;margin-bottom:17px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+    .empty{border:1px dashed #3a3e49;border-radius:var(--radius);padding:35px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:6px}
+    .day-list{display:grid;gap:12px}.day-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.day-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.day-title h3{margin:0;font-size:16px}.exercise-list{display:grid;gap:8px;margin-top:13px}.exercise-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--panel2);padding:10px 12px;border-radius:10px;font-size:13px}.exercise-row small{color:var(--muted)}
+    .field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;background:#111318;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--accent)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modal-backdrop{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal-backdrop.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#1a1c22;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 25px 80px #0009}.modal h2{margin:0 0 18px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.close{background:none;border:0;color:var(--muted);font-size:23px}.modal-head{display:flex;justify-content:space-between;align-items:center}
+    .workout-ex{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px}.workout-ex h3{margin:0 0 12px;font-size:16px}.set-head,.set-row{display:grid;grid-template-columns:42px 1fr 1fr 35px;gap:8px;align-items:center}.set-head{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.set-row{margin-bottom:7px}.set-row input{min-width:0;width:100%;background:#111318;border:1px solid var(--line);border-radius:8px;padding:8px;color:var(--text)}.set-no{color:var(--muted);font-size:12px;text-align:center}.icon-btn{background:none;border:0;color:var(--muted);font-size:18px}.chart-wrap{height:270px;position:relative}.history-item{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.history-item b{display:block}.history-item small{color:var(--muted)}.progress-filter{display:flex;gap:10px;align-items:center;margin-bottom:16px}.progress-filter select{background:#17191f;border:1px solid var(--line);color:var(--text);padding:9px;border-radius:9px;max-width:100%}
+    .notice{font-size:12px;color:var(--muted);margin-top:20px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.hidden{display:none!important}
+    @media(max-width:700px){.app{padding:19px 15px 50px}.welcome{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.top-right .pill{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="brandmark">↗</div><div>GYMTRACK<small>TRAINING LOG</small></div></div>
+    <div class="top-right"><span class="pill"><i class="status-dot"></i>Guardado en este dispositivo</span></div>
+  </header>
+  <div class="welcome">
+    <div><div class="eyebrow">Tu progreso, medido</div><h1>Entrená con intención.</h1><p>Rutinas, cargas e historial en un solo lugar.</p></div>
+    <button class="btn" id="newRoutineBtn">＋ Nueva rutina</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><label>Rutinas creadas</label><strong id="statRoutines">0</strong><span>Planes de entrenamiento</span></div>
+    <div class="stat"><label>Entrenamientos</label><strong id="statWorkouts">0</strong><span>Sesiones registradas</span></div>
+    <div class="stat"><label>Último entrenamiento</label><strong id="statLast">—</strong><span id="statLastSub">Todavía no hay registros</span></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="routines">Rutinas</button><button class="tab" data-tab="history">Historial</button><button class="tab" data-tab="progress">Progreso</button>
+  </nav>
+  <main>
+    <section id="view-routines">
+      <div class="section-head"><h2>Tus rutinas</h2><span class="muted" id="routineCount">0 rutinas</span></div>
+      <div id="routineGrid" class="grid"></div>
+      <div class="notice">Podés crear rutinas para distintos períodos. Cada una tiene sus días, grupos musculares y ejercicios; las sesiones que registres quedan guardadas en el historial.</div>
+    </section>
+    <section id="view-history" class="hidden">
+      <div class="section-head"><h2>Historial de entrenamientos</h2><span class="muted" id="historyCount">0 sesiones</span></div><div class="card" id="historyList"></div>
+    </section>
+    <section id="view-progress" class="hidden">
+      <div class="section-head"><h2>Progreso por ejercicio</h2></div>
+      <div class="card">
+        <div class="progress-filter"><label class="muted" for="progressExercise">Ejercicio</label><select id="progressExercise"></select></div>
+        <div id="chartArea" class="chart-wrap"><div class="empty">Registrá entrenamientos para ver tu evolución.</div></div>
+        <p class="muted" style="font-size:12px;margin-bottom:0">La gráfica muestra el peso máximo registrado por sesión. Las repeticiones quedan disponibles en el detalle de cada entrenamiento.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Nueva rutina</h2><button class="close" id="closeModal">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn ghost" id="cancelModal">Cancelar</button><button class="btn" id="saveModal">Guardar</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(() => {
+  const KEY='gymtrack_v1';
+  let db=load(), modalSave=null, chart=null, activeWorkout=null;
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{routines:[],sessions:[]}}catch(e){return {routines:[],sessions:[]}}}
+  function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dateFmt=d=>new Date(d+'T12:00:00').toLocaleDateString('es-UY',{day:'2-digit',month:'short',year:'numeric'});
+  function showModal(title,body,onSave){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;modalSave=onSave;$('modalBackdrop').classList.add('show')}
+  function closeModal(){$('modalBackdrop').classList.remove('show');modalSave=null}
+  $('closeModal').onclick=$('cancelModal').onclick=closeModal;
+  $('saveModal').onclick=()=>{if(modalSave&&modalSave()!==false)closeModal()};
+  $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal()});
+  function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['routines','history','progress'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==tab));if(tab==='progress')renderProgress()}
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  $('newRoutineBtn').onclick=()=>routineForm();
+  function routineForm(r=null){
+    showModal(r?'Editar rutina':'Crear rutina',`<div class="field"><label>Nombre de la rutina</label><input id="rName" placeholder="Ej. Rutina hipertrofia — Enero" value="${esc(r?.name||'')}"></div><div class="field"><label>Período (opcional)</label><input id="rPeriod" placeholder="Ej. Enero – Marzo 2027" value="${esc(r?.period||'')}"></div><div class="field"><label>Descripción (opcional)</label><input id="rDesc" placeholder="Objetivo o notas" value="${esc(r?.desc||'')}"></div>`,()=>{
+      const name=$('rName').value.trim();if(!name){alert('Ingresá un nombre para la rutina.');return false}
+      if(r){r.name=name;r.period=$('rPeriod').value.trim();r.desc=$('rDesc').value.trim()}
+      else db.routines.push({id:crypto.randomUUID(),name,period:$('rPeriod').value.trim(),desc:$('rDesc').value.trim(),days:[]});
+      persist();return true;
+    });
+  }
+  function dayForm(r){
+    showModal('Agregar día de rutina',`<div class="field"><label>Nombre del día</label><input id="dName" placeholder="Ej. Día 1 — Pecho y tríceps"></div><div class="field"><label>Grupos musculares</label><input id="dMuscles" placeholder="Ej. Pecho, tríceps"></div><div class="field"><label>Ejercicios (uno por línea)</label><textarea id="dExercises" rows="6" placeholder="Press banca&#10;Press inclinado con mancuernas&#10;Extensión de tríceps"></textarea></div>`,()=>{
+      const name=$('dName').value.trim(), muscles=$('dMuscles').value.trim(), exercises=$('dExercises').value.split('\n').map(x=>x.trim()).filter(Boolean);
+      if(!name||!exercises.length){alert('Ingresá el nombre del día y al menos un ejercicio.');return false}
+      r.days.push({id:crypto.randomUUID(),name,muscles,exercises:exercises.map(name=>({id:crypto.randomUUID(),name}))});persist();return true;
+    });
+  }
+  function routineCard(r){
+    const days=r.days||[], exercises=days.reduce((n,d)=>n+d.exercises.length,0);
+    return `<article class="card routine-card"><div class="card-top"><span class="tag">${r.period?esc(r.period):'Rutina activa'}</span><button class="icon-btn" title="Editar" data-edit="${r.id}">···</button></div><h3>${esc(r.name)}</h3><p>${esc(r.desc||'Plan de entrenamiento personal')}</p><div class="routine-meta"><span>▦ ${days.length} días</span><span>↗ ${exercises} ejercicios</span></div><div class="actions"><button class="btn" data-day="${r.id}">＋ Agregar día</button>${days.length?`<button class="btn secondary" data-start="${r.id}">Ver rutina</button>`:''}</div></article>`;
+  }
+  function renderRoutines(){
+    $('routineCount').textContent=db.routines.length+' rutinas';
+    $('routineGrid').innerHTML=db.routines.length?db.routines.map(routineCard).join(''):`<div class="empty" style="grid-column:1/-1"><b>Todavía no tenés rutinas</b>Creá tu primera rutina y organizá los días de entrenamiento.</div>`;
+    $('routineGrid').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>dayForm(db.routines.find(r=>r.id===b.dataset.day)));
+    $('routineGrid').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>routineDetail(db.routines.find(r=>r.id===b.dataset.start)));
+    $('routineGrid').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const r=db.routines.find(r=>r.id===b.dataset.edit);showModal('Opciones de rutina',`<p class="muted">¿Qué querés hacer con <b>${esc(r.name)}</b>?</p><div class="actions"><button class="btn secondary" id="editR">Editar datos</button><button class="btn danger" id="deleteR">Eliminar rutina</button></div>`,()=>false);$('editR').onclick=()=>{closeModal();routineForm(r)};$('deleteR').onclick=()=>{if(confirm('¿Eliminar esta rutina? El historial de entrenamientos se conserva.')){db.routines=db.routines.filter(x=>x.id!==r.id);persist();closeModal()}}});
+  }
+  function routineDetail(r){
+    const days=r.days||[];
+    showModal(r.name,`<p class="muted">${esc(r.period||'')} ${r.desc?'· '+esc(r.desc):''}</p><div class="day-list">${days.length?days.map(d=>`<div class="day-card"><div class="day-title"><div><h3>${esc(d.name)}</h3><small class="muted">${esc(d.muscles||'')}</small></div><button class="btn" data-work="${d.id}">Registrar</button></div><div class="exercise-list">${d.exercises.map(e=>`<div class="exercise-row"><span>${esc(e.name)}</span><small>Series y cargas por sesión</small></div>`).join('')}</div></div>`).join(''):'<div class="empty">Agregá días a esta rutina para empezar.</div>'}</div><div style="margin-top:14px"><button class="btn secondary" id="addDayDetail">＋ Agregar día</button></div>`,()=>false);
+    $('addDayDetail').onclick=()=>{closeModal();dayForm(r)};
+    $('modalBody').querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{const d=days.find(x=>x.id===b.dataset.work);closeModal();workoutForm(r,d)});
+  }
+  function workoutForm(r,d){
+    activeWorkout={routineId:r.id,dayId:d.id,sets:{}};
+    const date=new Date().toISOString().slice(0,10);
+    showModal('Registrar entrenamiento',`<div class="field"><label>Fecha</label><input type="date" id="wDate" value="${date}"></div><p class="muted" style="font-size:13px">${esc(r.name)} · ${esc(d.name)}</p>${d.exercises.map((e,i)=>`<div class="workout-ex" data-ex="${e.id}"><h3>${esc(e.name)}</h3><div class="set-head"><span>Serie</span><span>Repeticiones</span><span>Peso (kg)</span><span></span></div><div class="sets" id="sets-${i}"><div class="set-row"><span class="set-no">1</span><input type="number" min="0" placeholder="10" class="reps"><input type="number" min="0" step=".5" placeholder="—" class="weight"><button class="icon-btn remove-set" title="Quitar">×</button></div></div><button class="btn ghost add-set" data-index="${i}" style="margin-top:5px">＋ Serie</button></div>`).join('')}`,()=>{
+      const dateVal=$('wDate').value;if(!dateVal){alert('Elegí la fecha.');return false}
+      const records=[];
+      $('modalBody').querySelectorAll('.workout-ex').forEach(el=>{
+        const sets=[...el.querySelectorAll('.set-row')].map(row=>({reps:Number(row.querySelector('.reps').value),weight:Number(row.querySelector('.weight').value)})).filter(s=>s.reps>0);
+        if(sets.length)records.push({exerciseId:el.dataset.ex,exerciseName:d.exercises.find(e=>e.id===el.dataset.ex).name,sets});
+      });
+      if(!records.length){alert('Registrá al menos una serie con repeticiones.');return false}
+      db.sessions.push({id:crypto.randomUUID(),date:dateVal,routineId:r.id,routineName:r.name,dayName:d.name,records});
+      persist();switchTab('history');return true;
+    });
+    $('modalBody').querySelectorAll('.add-set').forEach(b=>b.onclick=()=>{const list=$('sets-'+b.dataset.index),n=list.children.length+1;list.insertAdjacentHTML('beforeend',`<div class="set-row"><span class="set-no">${n}</span><input type="number" min="0" placeholder="10" class="reps"><input type="number" min="0" step=".5" placeholder="—" class="weight"><button class="icon-btn remove-set" title="Quitar">×</button></div>`);wireRemove()});
+    wireRemove();
+  }
+  function wireRemove(){$('modalBody').querySelectorAll('.remove-set').forEach(b=>b.onclick=()=>{const row=b.closest('.set-row'),list=row.parentElement;if(list.children.length>1){row.remove();[...list.children].forEach((x,i)=>x.querySelector('.set-no').textContent=i+1)}})}
+  function renderHistory(){
+    const sessions=[...db.sessions].sort((a,b)=>b.date.localeCompare(a.date));$('historyCount').textContent=sessions.length+' sesiones';
+    $('historyList').innerHTML=sessions.length?sessions.map(s=>`<div class="history-item"><div><b>${esc(s.dayName)}</b><small>${dateFmt(s.date)} · ${esc(s.routineName)}</small><div class="muted" style="font-size:12px;margin-top:5px">${s.records.map(r=>`${esc(r.exerciseName)}: ${r.sets.map(x=>`${x.reps}×${x.weight||0}kg`).join(', ')}`).join(' · ')}</div></div><button class="icon-btn" data-delete-session="${s.id}" title="Eliminar">×</button></div>`).join(''):`<div class="empty"><b>Aún no hay entrenamientos</b>Entrá en una rutina y tocá “Registrar” para guardar tu primera sesión.</div>`;
+    $('historyList').querySelectorAll('[data-delete-session]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar esta sesión del historial?')){db.sessions=db.sessions.filter(s=>s.id!==b.dataset.deleteSession);persist()}});
+  }
+  function renderProgress(){
+    const exercises=new Map();db.sessions.forEach(s=>s.records.forEach(r=>exercises.set(r.exerciseName,r.exerciseName)));
+    const names=[...exercises.keys()].sort();$('progressExercise').innerHTML=names.length?names.map(n=>`<option>${esc(n)}</option>`).join(''):'<option value="">Sin ejercicios registrados</option>';
+    $('progressExercise').disabled=!names.length;$('progressExercise').onchange=drawChart;
+    drawChart();
+  }
+  function drawChart(){
+    const name=$('progressExercise').value;const rows=[];
+    db.sessions.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>s.records.filter(r=>r.exerciseName===name).forEach(r=>rows.push({date:dateFmt(s.date),weight:Math.max(...r.sets.map(x=>x.weight||0))})));
+    const area=$('chartArea');if(chart){chart.destroy();chart=null}
+    if(!rows.length){area.innerHTML='<div class="empty">Registrá entrenamientos para ver tu evolución.</div>';return}
+    area.innerHTML='<canvas id="progressChart"></canvas>';
+    chart=new Chart($('progressChart'),{type:'line',data:{labels:rows.map(x=>x.date),datasets:[{label:'Peso máximo (kg)',data:rows.map(x=>x.weight),borderColor:'#b7f36b',backgroundColor:'#b7f36b22',fill:true,tension:.3,pointRadius:4,pointBackgroundColor:'#b7f36b'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#c5c8d0'}}},scales:{x:{ticks:{color:'#9298a7'},grid:{color:'#2b2e38'}},y:{beginAtZero:true,ticks:{color:'#9298a7'},grid:{color:'#2b2e38'},title:{display:true,text:'kg',color:'#9298a7'}}}}});
+  }
+  function render(){
+    $('statRoutines').textContent=db.routines.length;$('statWorkouts').textContent=db.sessions.length;
+    const last=db.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];$('statLast').textContent=last?new Date(last.date+'T12:00:00').toLocaleDateString('es-UY',{day:'2-digit',month:'short'}):'—';$('statLastSub').textContent=last?last.dayName:'Todavía no hay registros';
+    renderRoutines();renderHistory();if(!$('view-progress').classList.contains('hidden'))renderProgress();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
